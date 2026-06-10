@@ -1,5 +1,6 @@
 // js/app.js - App entry point, router
 import { render as renderNav } from './components/navbar.js';
+import { checkStreak } from './store.js';
 
 // Import module renderers (some may not exist yet - load dynamically)
 const pages = {};
@@ -35,6 +36,7 @@ function navigate(tabId) {
 // Init
 document.addEventListener('DOMContentLoaded', () => {
   view = document.getElementById('view');
+  checkStreak();
   renderNav(navigate);
   navigate('today');
 });
