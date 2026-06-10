@@ -1,15 +1,39 @@
 // js/speech.js - Web Speech API + MediaRecorder wrapper
+// Version: 1.1.0
 
 // TTS - Text to Speech
-// accent: 'us' = American, 'uk' = British
+// Android Chrome loads voices asynchronously — must wait for voiceschanged event.
+let voicesReady = false;
+let voicesPromise = null;
+
+function initVoices() {
+  if (voicesPromise) return voicesPromise;
+  voicesPromise = new Promise(resolve => {
+    const voices = window.speechSynthesis.getVoices();
+    if (voices.length > 0) {
+      voicesReady = true;
+      resolve(voices);
+      return;
+    }
+    window.speechSynthesis.onvoiceschanged = () => {
+      voicesReady = true;
+      resolve(window.speechSynthesis.getVoices());
+    };
+  });
+  return voicesPromise;
+}
+
+// Preload voices as soon as module loads
+initVoices();
+
 function getVoiceForAccent(accent) {
   const voices = window.speechSynthesis.getVoices();
   if (voices.length === 0) return null;
   const lang = accent === 'uk' ? 'en-GB' : 'en-US';
-  // Prefer a voice matching the exact language
   let voice = voices.find(v => v.lang.startsWith(lang) && v.name.includes('Google'));
   if (!voice) voice = voices.find(v => v.lang.startsWith(lang));
   if (!voice) voice = voices.find(v => v.lang.startsWith('en'));
+  if (!voice && voices.length > 0) voice = voices[0];
   return voice;
 }
 
@@ -20,18 +44,27 @@ function getAccent() {
   } catch { return 'us'; }
 }
 
-export function speak(text, rate = 1) {
+export async function speak(text, rate = 1) {
   const accent = getAccent();
-  return new Promise((resolve) => {
+  await initVoices();
+  return new Promise(resolve => {
     window.speechSynthesis.cancel();
-    const u = new SpeechSynthesisUtterance(text);
-    const voice = getVoiceForAccent(accent);
-    if (voice) u.voice = voice;
-    u.lang = accent === 'uk' ? 'en-GB' : 'en-US';
-    u.rate = rate;
-    u.onend = resolve;
-    u.onerror = resolve;
-    window.speechSynthesis.speak(u);
+    // Small delay lets Android Chrome reset the synthesizer after cancel
+    const doSpeak = () => {
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = getVoiceForAccent(accent);
+      if (voice) u.voice = voice;
+      u.lang = accent === 'uk' ? 'en-GB' : 'en-US';
+      u.rate = rate;
+      u.volume = 1;
+      let settled = false;
+      const finish = () => { if (!settled) { settled = true; clearTimeout(fallback); resolve(); } };
+      const fallback = setTimeout(finish, 15000);
+      u.onend = finish;
+      u.onerror = finish;
+      window.speechSynthesis.speak(u);
+    };
+    setTimeout(doSpeak, 60);
   });
 }
 
