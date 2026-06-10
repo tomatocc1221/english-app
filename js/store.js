@@ -12,6 +12,7 @@ const defaults = {
   movieCount: 0,
   vocabCount: 0,
   accent: 'us',
+  voiceGender: 'male',
   badges: [],
 };
 

@@ -32,15 +32,20 @@ export function renderProfile(view) {
       <div class="flex items-center justify-between mb-12">
         <div>
           <div style="font-size:14px;font-weight:600">🔊 发音偏好</div>
-          <div class="text-dim text-sm">选择TTS发音口音</div>
+          <div class="text-dim text-sm">口音 / 音色</div>
         </div>
-        <button class="btn btn-outline btn-sm" id="btn-accent" style="min-width:80px">
-          ${s.accent === 'uk' ? '🇬🇧 英式' : '🇺🇸 美式'}
-        </button>
+        <div class="flex gap-8">
+          <button class="btn btn-outline btn-sm" id="btn-accent" style="min-width:60px">
+            ${s.accent === 'uk' ? '🇬🇧 英式' : '🇺🇸 美式'}
+          </button>
+          <button class="btn btn-outline btn-sm" id="btn-gender" style="min-width:60px">
+            ${(s.voiceGender || 'male') === 'male' ? '👨 男声' : '👩 女声'}
+          </button>
+        </div>
       </div>
       <button class="btn btn-outline btn-block mb-8" id="btn-export">📤 导出学习数据</button>
       <button class="btn btn-outline btn-block" id="btn-reset" style="color:var(--red)">🔄 重置进度</button>
-      <div class="text-muted text-sm text-center mt-8">英语流利说 v1.1.0 · PWA</div>
+      <div class="text-muted text-sm text-center mt-8">英语流利说 v1.2.0 · PWA</div>
     </div>
   `;
 
@@ -51,6 +56,14 @@ export function renderProfile(view) {
     const newAccent = s.accent === 'uk' ? 'us' : 'uk';
     update({ accent: newAccent });
     showToast(newAccent === 'uk' ? '🇬🇧 已切换为英式发音' : '🇺🇸 已切换为美式发音');
+    renderProfile(view);
+  };
+
+  document.getElementById('btn-gender').onclick = () => {
+    const s = getState();
+    const newGender = (s.voiceGender || 'male') === 'male' ? 'female' : 'male';
+    update({ voiceGender: newGender });
+    showToast(newGender === 'male' ? '👨 已切换为男声' : '👩 已切换为女声');
     renderProfile(view);
   };
 

@@ -1,5 +1,5 @@
 // js/speech.js - Web Speech API + MediaRecorder wrapper
-// Version: 1.1.0
+// Version: 1.2.0
 
 // TTS - Text to Speech
 // Android Chrome loads voices asynchronously — must wait for voiceschanged event.
@@ -26,33 +26,63 @@ function initVoices() {
 // Preload voices as soon as module loads
 initVoices();
 
-function getVoiceForAccent(accent) {
+function isMaleVoice(name) {
+  return /male|man|boy|guy/i.test(name);
+}
+function isFemaleVoice(name) {
+  return /female|woman|girl|lady/i.test(name);
+}
+
+function getVoiceForAccent(accent, gender) {
   const voices = window.speechSynthesis.getVoices();
   if (voices.length === 0) return null;
   const lang = accent === 'uk' ? 'en-GB' : 'en-US';
-  let voice = voices.find(v => v.lang.startsWith(lang) && v.name.includes('Google'));
-  if (!voice) voice = voices.find(v => v.lang.startsWith(lang));
-  if (!voice) voice = voices.find(v => v.lang.startsWith('en'));
-  if (!voice && voices.length > 0) voice = voices[0];
-  return voice;
+
+  // Score each voice: higher is better
+  const scored = voices
+    .filter(v => v.lang.startsWith('en'))
+    .map(v => {
+      let score = 0;
+      // Prefer exact language match
+      if (v.lang.startsWith(lang)) score += 10;
+      // Prefer Google voices (most natural on Android)
+      if (v.name.includes('Google')) score += 8;
+      // Prefer higher quality indicators
+      if (/enhanced|premium|high|wavenet|neural/i.test(v.name)) score += 6;
+      // Gender matching
+      if (gender === 'male' && isMaleVoice(v.name)) score += 5;
+      if (gender === 'female' && isFemaleVoice(v.name)) score += 5;
+      // Penalize opposite gender
+      if (gender === 'male' && isFemaleVoice(v.name)) score -= 5;
+      if (gender === 'female' && isMaleVoice(v.name)) score -= 5;
+      // Slight preference for localService voices (offline, faster)
+      if (v.localService) score += 1;
+      return { voice: v, score };
+    })
+    .sort((a, b) => b.score - a.score);
+
+  if (scored.length > 0) return scored[0].voice;
+  return null;
 }
 
-function getAccent() {
+function getPreferences() {
   try {
     const state = JSON.parse(localStorage.getItem('english_app_state') || '{}');
-    return state.accent || 'us';
-  } catch { return 'us'; }
+    return {
+      accent: state.accent || 'us',
+      voiceGender: state.voiceGender || 'male',
+    };
+  } catch { return { accent: 'us', voiceGender: 'male' }; }
 }
 
 export async function speak(text, rate = 1) {
-  const accent = getAccent();
+  const { accent, voiceGender } = getPreferences();
   await initVoices();
   return new Promise(resolve => {
     window.speechSynthesis.cancel();
-    // Small delay lets Android Chrome reset the synthesizer after cancel
     const doSpeak = () => {
       const u = new SpeechSynthesisUtterance(text);
-      const voice = getVoiceForAccent(accent);
+      const voice = getVoiceForAccent(accent, voiceGender);
       if (voice) u.voice = voice;
       u.lang = accent === 'uk' ? 'en-GB' : 'en-US';
       u.rate = rate;
