@@ -45,7 +45,7 @@ export function renderProfile(view) {
       </div>
       <button class="btn btn-outline btn-block mb-8" id="btn-export">📤 导出学习数据</button>
       <button class="btn btn-outline btn-block" id="btn-reset" style="color:var(--red)">🔄 重置进度</button>
-      <div class="text-muted text-sm text-center mt-8">英语流利说 v1.1.1 · PWA</div>
+      <div class="text-muted text-sm text-center mt-8">英语流利说 v1.1.2 · PWA</div>
     </div>
   `;
 

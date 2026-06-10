@@ -1,5 +1,5 @@
 // js/speech.js - Web Speech API + MediaRecorder wrapper
-// Version: 1.1.1
+// Version: 1.1.2
 
 // TTS - Text to Speech
 // Android Chrome loads voices asynchronously — must wait for voiceschanged event.
@@ -87,6 +87,8 @@ export async function speak(text, rate = 1) {
       u.lang = accent === 'uk' ? 'en-GB' : 'en-US';
       u.rate = rate;
       u.volume = 1;
+      // Pitch: male=deeper (0.85), female=normal (1.0)
+      u.pitch = voiceGender === 'male' ? 0.85 : 1.0;
       let settled = false;
       const finish = () => { if (!settled) { settled = true; clearTimeout(fallback); resolve(); } };
       const fallback = setTimeout(finish, 15000);

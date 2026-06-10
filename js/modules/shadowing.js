@@ -61,10 +61,10 @@ export function renderShadowing(view) {
           <button class="btn btn-outline btn-sm" id="btn-play">▶ 播放</button>
           <button class="btn ${isRecording?'btn-warning':'btn-outline'} btn-sm" id="btn-record">${isRecording?'⏹ 停止':'🎙️ 跟读'}</button>
         </div>
-        <div class="flex gap-8 items-center">
-          <span class="text-dim text-sm">速度</span>
+        <div class="flex gap-8 items-center h-scroll" style="flex:1;min-width:0">
+          <span class="text-dim text-sm nowrap">速度</span>
           ${[0.5, 0.75, 1, 1.25, 1.5].map(s => `
-            <button class="btn btn-outline btn-sm" data-speed="${s}" style="padding:4px 8px;font-size:11px;${speed===s?'background:var(--accent);color:white':''}">${s}x</button>
+            <button class="btn btn-outline btn-sm nowrap" data-speed="${s}" style="padding:4px 6px;font-size:11px;flex-shrink:0;${speed===s?'background:var(--accent);color:white':''}">${s}x</button>
           `).join('')}
         </div>
       </div>

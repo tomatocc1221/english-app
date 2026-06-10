@@ -37,8 +37,8 @@ export function renderSelftalk(view) {
 
     <div class="card text-center">
       <div style="font-size:12px;color:var(--text-dim);margin-bottom:4px">练习时长</div>
-      <div class="flex justify-center gap-8 mb-8">
-        ${[30, 60, 120, 180].map(t => `<button class="btn btn-outline btn-sm" data-timer="${t}" style="${timerSeconds===t?'background:var(--accent);color:white':''}">${t>=60?t/60+'分钟':t+'秒'}</button>`).join('')}
+      <div class="flex justify-center gap-8 mb-8 h-scroll">
+        ${[30, 60, 120, 180].map(t => `<button class="btn btn-outline btn-sm nowrap" data-timer="${t}" style="flex-shrink:0;${timerSeconds===t?'background:var(--accent);color:white':''}">${t>=60?t/60+'分钟':t+'秒'}</button>`).join('')}
       </div>
       <div id="st-timer-display" style="font-size:36px;font-weight:800;font-variant-numeric:tabular-nums">${formatTime(timerSeconds)}</div>
       <button class="btn btn-primary btn-block btn-lg mt-8" id="btn-st-start">🎙️ 开始录音</button>
