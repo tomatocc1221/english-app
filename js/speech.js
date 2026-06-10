@@ -1,11 +1,33 @@
 // js/speech.js - Web Speech API + MediaRecorder wrapper
 
 // TTS - Text to Speech
+// accent: 'us' = American, 'uk' = British
+function getVoiceForAccent(accent) {
+  const voices = window.speechSynthesis.getVoices();
+  if (voices.length === 0) return null;
+  const lang = accent === 'uk' ? 'en-GB' : 'en-US';
+  // Prefer a voice matching the exact language
+  let voice = voices.find(v => v.lang.startsWith(lang) && v.name.includes('Google'));
+  if (!voice) voice = voices.find(v => v.lang.startsWith(lang));
+  if (!voice) voice = voices.find(v => v.lang.startsWith('en'));
+  return voice;
+}
+
+function getAccent() {
+  try {
+    const state = JSON.parse(localStorage.getItem('english_app_state') || '{}');
+    return state.accent || 'us';
+  } catch { return 'us'; }
+}
+
 export function speak(text, rate = 1) {
+  const accent = getAccent();
   return new Promise((resolve) => {
     window.speechSynthesis.cancel();
     const u = new SpeechSynthesisUtterance(text);
-    u.lang = 'en-US';
+    const voice = getVoiceForAccent(accent);
+    if (voice) u.voice = voice;
+    u.lang = accent === 'uk' ? 'en-GB' : 'en-US';
     u.rate = rate;
     u.onend = resolve;
     u.onerror = resolve;

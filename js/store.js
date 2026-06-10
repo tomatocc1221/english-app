@@ -11,6 +11,7 @@ const defaults = {
   selftalkCount: 0,
   movieCount: 0,
   vocabCount: 0,
+  accent: 'us',
   badges: [],
 };
 

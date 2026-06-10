@@ -1,4 +1,4 @@
-import { getState, getLevelName, getXPForNextLevel } from '../store.js';
+import { getState, getLevelName, getXPForNextLevel, update } from '../store.js';
 import { renderAchievements } from './achievements.js';
 import { showToast, today as todayStr } from '../utils.js';
 
@@ -29,6 +29,15 @@ export function renderProfile(view) {
 
     <div class="card" style="margin-top:16px">
       <div style="font-size:14px;font-weight:700;margin-bottom:12px">⚙️ 设置</div>
+      <div class="flex items-center justify-between mb-12">
+        <div>
+          <div style="font-size:14px;font-weight:600">🔊 发音偏好</div>
+          <div class="text-dim text-sm">选择TTS发音口音</div>
+        </div>
+        <button class="btn btn-outline btn-sm" id="btn-accent" style="min-width:80px">
+          ${s.accent === 'uk' ? '🇬🇧 英式' : '🇺🇸 美式'}
+        </button>
+      </div>
       <button class="btn btn-outline btn-block mb-8" id="btn-export">📤 导出学习数据</button>
       <button class="btn btn-outline btn-block" id="btn-reset" style="color:var(--red)">🔄 重置进度</button>
       <div class="text-muted text-sm text-center mt-8">英语流利说 v1.0 · PWA</div>
@@ -36,6 +45,14 @@ export function renderProfile(view) {
   `;
 
   renderAchievements(document.getElementById('badges-section'));
+
+  document.getElementById('btn-accent').onclick = () => {
+    const s = getState();
+    const newAccent = s.accent === 'uk' ? 'us' : 'uk';
+    update({ accent: newAccent });
+    showToast(newAccent === 'uk' ? '🇬🇧 已切换为英式发音' : '🇺🇸 已切换为美式发音');
+    renderProfile(view);
+  };
 
   document.getElementById('btn-export').onclick = () => {
     const data = JSON.stringify(getState(), null, 2);
