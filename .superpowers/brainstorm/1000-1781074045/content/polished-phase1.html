@@ -1,0 +1,152 @@
+<h2>Phase 1 完善版 — 功能 + UI 设计方向</h2>
+<p class="subtitle">新增游戏化系统 + 精致暗色UI，让学习像玩游戏一样上瘾</p>
+
+<div class="section">
+  <h3>🎮 新增：游戏化激励系统</h3>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="gam1">
+    <div class="card-body">
+      <h3>经验值 + 等级</h3>
+      <p>每次练习获得XP。跟读+30XP，自言语+50XP，复习+20XP。升级解锁新内容和新场景卡包。总共20级，每级有专属称号。</p>
+    </div>
+  </div>
+  <div class="card" data-choice="gam2">
+    <div class="card-body">
+      <h3>成就徽章系统</h3>
+      <p>20+徽章等你解锁：连续7天打卡🔥、累计说话100分钟🎙️、完美跟读10条⭐、词库收集100词📚。弹出徽章时带庆祝动效。</p>
+    </div>
+  </div>
+  <div class="card" data-choice="gam3">
+    <div class="card-body">
+      <h3>主题学习路线</h3>
+      <p>"7天旅行英语"、"14天社交破冰"、"30天日常流利"等结构化路线。按路线推进有进度条和里程碑奖励，像游戏关卡一样。</p>
+    </div>
+  </div>
+</div>
+
+<div class="cards">
+  <div class="card" data-choice="gam4">
+    <div class="card-body">
+      <h3>发音热力图</h3>
+      <p>跟读时标记每句的自评结果（完美/还行/困难），生成个人发音弱点热力图，清楚看到哪些音、哪些场景是你的薄弱区。</p>
+    </div>
+  </div>
+  <div class="card" data-choice="gam5">
+    <div class="card-body">
+      <h3>学习提醒 + 仪式感</h3>
+      <p>自定义每日练习时间，到点推送。打开App先看每日金句，关闭时看到"今日收获"总结卡片，仪式感拉满。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>🎨 UI 设计方向</h3>
+</div>
+
+<div class="options">
+  <div class="option" data-choice="ui-style-1" onclick="toggleSelect(this)">
+    <div class="letter">A</div>
+    <div class="content">
+      <h3>深色电竞风</h3>
+      <p>深蓝紫渐变背景 + 霓虹光效 + 赛博朋克字体。像高档游戏一样酷炫，适合晚上学习。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="ui-style-2" onclick="toggleSelect(this)">
+    <div class="letter">B</div>
+    <div class="content">
+      <h3>温暖极简风</h3>
+      <p>柔和暖色调 + 大圆角卡片 + 舒适留白 + emoji插画。像 Headspace/Duolingo，轻松治愈。</p>
+    </div>
+  </div>
+  <div class="option" data-choice="ui-style-3" onclick="toggleSelect(this)">
+    <div class="letter">C</div>
+    <div class="content">
+      <h3>游戏化卡通风</h3>
+      <p>明亮色彩 + 卡通角色 + 丰富动效 + 弹窗奖励。像游戏一样好玩，但可能过于花哨。</p>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>📱 首页设计预览（B方案 — 温暖极简风）</h3>
+</div>
+
+<div class="mockup">
+  <div class="mockup-header">今日首页 - Dashboard</div>
+  <div class="mockup-body">
+    <div style="max-width:390px;margin:0 auto;background:#0f172a;border-radius:24px;padding:24px 20px;color:#e2e8f0;font-family:system-ui,sans-serif">
+      <!-- Top bar -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:20px">
+        <div>
+          <div style="font-size:12px;color:#94a3b8">6月10日 周二</div>
+          <div style="font-size:20px;font-weight:700">早上好，超哥 ☀️</div>
+        </div>
+        <div style="background:#1e293b;border-radius:50%;width:48px;height:48px;display:flex;align-items:center;justify-content:center;font-size:22px">🦊</div>
+      </div>
+      <!-- Streak + Level -->
+      <div style="display:flex;gap:12px;margin-bottom:20px">
+        <div style="flex:1;background:linear-gradient(135deg,#f97316,#ef4444);border-radius:16px;padding:16px;color:white">
+          <div style="font-size:12px;opacity:0.8">🔥 连续打卡</div>
+          <div style="font-size:32px;font-weight:800">7 <span style="font-size:14px">天</span></div>
+        </div>
+        <div style="flex:1;background:#1e293b;border-radius:16px;padding:16px">
+          <div style="font-size:12px;color:#94a3b8">⭐ 当前等级</div>
+          <div style="font-size:32px;font-weight:800">Lv.3</div>
+          <div style="font-size:11px;color:#f59e0b">"开口新手"</div>
+        </div>
+      </div>
+      <!-- XP bar -->
+      <div style="background:#1e293b;border-radius:12px;padding:12px;margin-bottom:20px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;margin-bottom:6px"><span>经验值</span><span>680 / 1000 XP</span></div>
+        <div style="height:6px;background:#334155;border-radius:3px;overflow:hidden"><div style="height:100%;width:68%;background:linear-gradient(90deg,#f59e0b,#f97316);border-radius:3px"></div></div>
+      </div>
+      <!-- Today's mission -->
+      <div style="font-size:14px;font-weight:600;margin-bottom:10px;color:#94a3b8">今日任务</div>
+      <div style="display:flex;flex-direction:column;gap:8px;margin-bottom:20px">
+        <div style="background:#1e293b;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:10px;background:#3b82f6;display:flex;align-items:center;justify-content:center;font-size:16px">🎙️</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:500">影子跟读 · 餐厅场景</div><div style="font-size:11px;color:#64748b">L2 · 约15分钟</div></div>
+          <div style="width:24px;height:24px;border:2px solid #334155;border-radius:6px"></div>
+        </div>
+        <div style="background:#1e293b;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:10px;background:#10b981;display:flex;align-items:center;justify-content:center;font-size:16px">💬</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:500">自言语 · 我的周末</div><div style="font-size:11px;color:#64748b">L2 · 约10分钟</div></div>
+          <div style="width:24px;height:24px;border:2px solid #334155;border-radius:6px"></div>
+        </div>
+        <div style="background:#1e293b;border-radius:12px;padding:14px;display:flex;align-items:center;gap:12px">
+          <div style="width:36px;height:36px;border-radius:10px;background:#8b5cf6;display:flex;align-items:center;justify-content:center;font-size:16px">📚</div>
+          <div style="flex:1"><div style="font-size:14px;font-weight:500">间隔复习 · 8个待复习词</div><div style="font-size:11px;color:#64748b">约5分钟</div></div>
+          <div style="width:24px;height:24px;border:2px solid #334155;border-radius:6px"></div>
+        </div>
+      </div>
+      <!-- Bottom nav -->
+      <div style="display:flex;justify-content:space-around;padding:10px 0 0 0;border-top:1px solid #1e293b">
+        <div style="text-align:center;color:#f59e0b"><div style="font-size:18px">🏠</div><div style="font-size:10px">今日</div></div>
+        <div style="text-align:center;color:#64748b"><div style="font-size:18px">🎙️</div><div style="font-size:10px">跟读</div></div>
+        <div style="text-align:center;color:#64748b"><div style="font-size:18px">💬</div><div style="font-size:10px">自言语</div></div>
+        <div style="text-align:center;color:#64748b"><div style="font-size:18px">📚</div><div style="font-size:10px">词库</div></div>
+        <div style="text-align:center;color:#64748b"><div style="font-size:18px">👤</div><div style="font-size:10px">我的</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="section">
+  <h3>📊 新增功能清单</h3>
+</div>
+
+<div class="pros-cons">
+  <div class="pros"><h4>相比上一版新增</h4><ul>
+    <li>经验值+等级系统（20级，每级专属称号）</li>
+    <li>20+成就徽章，解锁时庆祝动效</li>
+    <li>"7天旅行英语"等结构化学习路线</li>
+    <li>发音弱点热力图</li>
+    <li>自定义学习提醒 + 每日金句</li>
+    <li>今日收获总结卡片（每次学完弹出）</li>
+    <li>个人形象/头像系统</li>
+    <li>学习数据和进步曲线</li>
+  </ul></div>
+</div>
+
