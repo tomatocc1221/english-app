@@ -1,0 +1,58 @@
+export const sceneCards = [
+  { id: 'sc1', scene: 'daily', title: '点咖啡', phrases: [
+    { en: "I'd like a latte, please.", zh: "我要一杯拿铁。", keywords: ['latte'] },
+    { en: "For here or to go?", zh: "在这里喝还是带走？", keywords: ['for here', 'to go'] },
+    { en: "Can I get a medium one?", zh: "我要中杯的。", keywords: ['medium'] },
+    { en: "How much is it?", zh: "多少钱？", keywords: [] },
+    { en: "Keep the change.", zh: "不用找了。", keywords: ['keep the change'] },
+  ]},
+  { id: 'sc2', scene: 'daily', title: '餐厅点餐', phrases: [
+    { en: "Table for two, please.", zh: "两位。", keywords: [] },
+    { en: "What would you recommend?", zh: "你有什么推荐？", keywords: ['recommend'] },
+    { en: "I'll have the steak, medium rare.", zh: "我要牛排，五分熟。", keywords: ['steak', 'medium rare'] },
+    { en: "Can I get the bill, please?", zh: "买单。", keywords: ['bill'] },
+    { en: "Is service charge included?", zh: "含服务费吗？", keywords: ['service charge'] },
+  ]},
+  { id: 'sc3', scene: 'travel', title: '酒店入住', phrases: [
+    { en: "I'd like to check in.", zh: "我想办理入住。", keywords: ['check in'] },
+    { en: "I have a reservation.", zh: "我有预订。", keywords: ['reservation'] },
+    { en: "What time is breakfast?", zh: "早餐几点？", keywords: [] },
+    { en: "Can I get a wake-up call at 7?", zh: "能7点叫醒我吗？", keywords: ['wake-up call'] },
+    { en: "What time is checkout?", zh: "几点退房？", keywords: ['checkout'] },
+  ]},
+  { id: 'sc4', scene: 'travel', title: '问路', phrases: [
+    { en: "How do I get to the museum?", zh: "去博物馆怎么走？", keywords: [] },
+    { en: "Is it within walking distance?", zh: "走路能到吗？", keywords: ['within walking distance'] },
+    { en: "Which bus goes to downtown?", zh: "哪路公交去市中心？", keywords: ['downtown'] },
+    { en: "It's on the left.", zh: "在左边。", keywords: [] },
+    { en: "How long does it take?", zh: "要多久？", keywords: [] },
+  ]},
+  { id: 'sc5', scene: 'social', title: '自我介绍', phrases: [
+    { en: "Let me introduce myself.", zh: "让我介绍一下自己。", keywords: ['introduce'] },
+    { en: "I'm originally from Beijing.", zh: "我来自北京。", keywords: ['originally'] },
+    { en: "I've been learning English for two years.", zh: "我学英语两年了。", keywords: [] },
+    { en: "What do you do for a living?", zh: "你是做什么工作的？", keywords: ['for a living'] },
+    { en: "It was nice talking to you.", zh: "很高兴和你聊天。", keywords: [] },
+  ]},
+  { id: 'sc6', scene: 'social', title: '闲聊天气', phrases: [
+    { en: "Beautiful day, isn't it?", zh: "天气真好，是吧？", keywords: [] },
+    { en: "It's supposed to rain later.", zh: "据说待会要下雨。", keywords: ['supposed to'] },
+    { en: "I can't stand this heat.", zh: "我受不了这热。", keywords: ["can't stand"] },
+    { en: "It's freezing out there!", zh: "外面冷死了！", keywords: ['freezing'] },
+    { en: "The weather has been crazy lately.", zh: "最近天气太疯了。", keywords: ['crazy', 'lately'] },
+  ]},
+  { id: 'sc7', scene: 'work', title: '电话沟通', phrases: [
+    { en: "Could I speak to Mr. Wang, please?", zh: "请问王先生在吗？", keywords: [] },
+    { en: "I'm calling about the meeting.", zh: "我打电话是关于会议的事。", keywords: ['calling about'] },
+    { en: "Could you repeat that, please?", zh: "请再说一遍？", keywords: ['repeat'] },
+    { en: "I'll get back to you soon.", zh: "我很快回复你。", keywords: ['get back to'] },
+    { en: "Thanks for your time.", zh: "感谢你的时间。", keywords: [] },
+  ]},
+  { id: 'sc8', scene: 'work', title: '面试', phrases: [
+    { en: "Tell me about yourself.", zh: "介绍一下你自己。", keywords: [] },
+    { en: "I'm a team player.", zh: "我善于团队合作。", keywords: ['team player'] },
+    { en: "What are my responsibilities?", zh: "我的职责是什么？", keywords: ['responsibilities'] },
+    { en: "When can I start?", zh: "我什么时候可以开始？", keywords: [] },
+    { en: "I look forward to hearing from you.", zh: "期待您的回复。", keywords: ['look forward to'] },
+  ]},
+];

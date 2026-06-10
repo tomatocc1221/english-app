@@ -1,0 +1,17 @@
+export const achievements = [
+  { id: 'first_shadow', name: '初次开口', desc: '完成第一次影子跟读', icon: '🎙️', check: (s) => s.totalSentences >= 1 },
+  { id: 'streak_3', name: '三日之约', desc: '连续学习 3 天', icon: '🔥', check: (s) => s.streak >= 3 },
+  { id: 'streak_7', name: '一周坚持', desc: '连续学习 7 天', icon: '🔥', check: (s) => s.streak >= 7 },
+  { id: 'streak_30', name: '月度王者', desc: '连续学习 30 天', icon: '👑', check: (s) => s.streak >= 30 },
+  { id: 'sentences_50', name: '跟读新手', desc: '累计跟读 50 句', icon: '📖', check: (s) => s.totalSentences >= 50 },
+  { id: 'sentences_200', name: '跟读达人', desc: '累计跟读 200 句', icon: '📚', check: (s) => s.totalSentences >= 200 },
+  { id: 'minutes_100', name: '百分钟俱乐部', desc: '累计学习 100 分钟', icon: '⏱️', check: (s) => s.totalMinutes >= 100 },
+  { id: 'minutes_500', name: '五百分钟修行', desc: '累计学习 500 分钟', icon: '🏃', check: (s) => s.totalMinutes >= 500 },
+  { id: 'vocab_20', name: '词汇收集者', desc: '词库收集 20 个词', icon: '📝', check: (s) => s.vocabCount >= 20 },
+  { id: 'vocab_100', name: '百词斩', desc: '词库收集 100 个词', icon: '💪', check: (s) => s.vocabCount >= 100 },
+  { id: 'level_5', name: '初级交流者', desc: '升到 5 级', icon: '⭐', check: (s) => s.level >= 5 },
+  { id: 'level_10', name: '流利表达者', desc: '升到 10 级', icon: '🌟', check: (s) => s.level >= 10 },
+  { id: 'level_15', name: '英语大师', desc: '升到 15 级', icon: '💎', check: (s) => s.level >= 15 },
+  { id: 'selftalk_10', name: '自言自语者', desc: '完成 10 次自言语', icon: '💬', check: (s) => s.selftalkCount >= 10 },
+  { id: 'movie_5', name: '影迷学习者', desc: '完成 5 次影视跟读', icon: '🎬', check: (s) => s.movieCount >= 5 },
+];
