@@ -1,5 +1,5 @@
 // js/speech.js - Web Speech API + MediaRecorder wrapper
-// Version: 1.2.0
+// Version: 1.1.1
 
 // TTS - Text to Speech
 // Android Chrome loads voices asynchronously — must wait for voiceschanged event.
