@@ -19,4 +19,18 @@ export const selfTalkPrompts = [
   { id: 'p13', level: 3, title: '线上 vs 线下社交', hint: 'Has technology changed how we make friends?', prep: ['P: I believe...', 'R: On one hand... On the other...', 'E: A good example is...'] },
   { id: 'p14', level: 3, title: '城市生活 vs 乡村生活', hint: 'Which is better and why?', prep: ['P: If I had to choose...', 'R: The biggest advantage is...', 'E: When I lived in...'] },
   { id: 'p15', level: 3, title: '未来的英语学习', hint: 'How will people learn languages in 10 years?', prep: ['P: I predict that...', 'R: Technology will...', 'E: Already we see...'] },
+
+  // L4 - 中高级
+  { id: 'p16', level: 4, title: '描述一个挑战', hint: 'Describe a challenging project or situation you faced. How did you handle it?', prep: ['P: One of the biggest challenges I faced was...', 'R: It was difficult because...', 'E: To overcome it, I...', 'P: Looking back, I learned that...'] },
+  { id: 'p17', level: 4, title: '远程办公的利弊', hint: 'Should companies allow permanent remote work? Why or why not?', prep: ['P: In my opinion, remote work...', 'R: The main reason is...', 'E: For instance, many companies found that...', 'P: So overall, I believe...'] },
+  { id: 'p18', level: 4, title: '理想的假期', hint: 'Describe your ideal vacation in detail. Where, what, why?', prep: ['P: My ideal vacation would be...', 'R: I chose this because...', 'E: Activities I would do include...', 'P: This kind of trip would...'] },
+  { id: 'p19', level: 4, title: '什么样的领导是好领导', hint: 'What qualities make a great leader? Give examples.', prep: ['P: A great leader needs three key qualities...', 'R: First,... because...', 'E: For example, [person] demonstrated this when...', 'P: In conclusion, leadership is about...'] },
+  { id: 'p20', level: 4, title: '如何应对压力', hint: 'How do you handle stress and pressure? What strategies work?', prep: ['P: When I feel stressed, I usually...', 'R: This works because...', 'E: Last month, when I had a tight deadline...', 'P: The key is to...'] },
+
+  // L5 - 高级
+  { id: 'p21', level: 5, title: '科技与社交', hint: 'Is technology making us more connected or more isolated?', prep: ['P: I believe technology is a double-edged sword...', 'R: On one hand,... On the other hand...', 'E: Take social media for example...', 'P: Ultimately, it depends on how we use it...'] },
+  { id: 'p22', level: 5, title: '教育是否应该免费', hint: 'Should higher education be free for everyone?', prep: ['P: The question of free education is complex...', 'R: Proponents argue that... However, critics point out...', 'E: Countries like Germany have shown that...', 'P: My view is that...'] },
+  { id: 'p23', level: 5, title: '成功的定义', hint: 'What does success mean to you personally?', prep: ['P: To me, success is not just about...', 'R: Society often measures success by..., but I think...', 'E: I know someone who... yet they feel...', 'P: True success, in my view, means...'] },
+  { id: 'p24', level: 5, title: '气候变化：个人 vs 系统', hint: 'Can individuals make a difference, or is systemic change required?', prep: ['P: When it comes to climate change...', 'R: Individual actions matter because... However...', 'E: For example, even if everyone recycled...', 'P: So I believe the solution requires both...'] },
+  { id: 'p25', level: 5, title: '如果能改变社会一件事', hint: 'If you could change one thing about society, what would it be and why?', prep: ['P: If I could change one thing, it would be...', 'R: I chose this because it affects...', 'E: In countries where this has been addressed...', 'P: Changing this would lead to...'] },
 ];

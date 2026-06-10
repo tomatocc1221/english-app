@@ -1,8 +1,10 @@
 // js/modules/shadowing.js
 import { shadowingContent, getContentByLevel, getLevelLabels } from '../data/content.js';
-import { speak, startRecording, playAudio } from '../speech.js';
+import { speak, startRecording, playAudio, startRecognition, isRecognitionSupported } from '../speech.js';
 import { $, showToast } from '../utils.js';
 import { addXP, addStudyMinutes, getState, update } from '../store.js';
+import { scoreSimilarity } from '../score.js';
+import { renderScoreDisplay } from '../components/score-display.js';
 
 let currentLevel = 2;
 let currentIndex = 0;
@@ -22,7 +24,10 @@ export function renderShadowing(view) {
 
   view.innerHTML = `
     <div class="flex justify-between items-center mb-16">
-      <div class="page-title" style="margin:0">🎙️ 影子跟读</div>
+      <div>
+        <div class="page-title" style="margin:0">🎙️ 影子跟读</div>
+        <button class="btn btn-outline btn-sm mt-4" id="btn-scenes">📋 场景口语卡</button>
+      </div>
       <div style="font-size:13px;color:var(--text-dim)">${currentIndex + 1}/${items.length}</div>
     </div>
 
@@ -67,6 +72,7 @@ export function renderShadowing(view) {
 
     <div id="recording-status" style="margin-top:12px"></div>
     <div id="playback-area" style="margin-top:12px"></div>
+    <div id="scoring-area" style="margin-top:12px"></div>
 
     <div class="flex justify-between mt-16">
       <button class="btn btn-outline" id="btn-prev" ${currentIndex === 0 ? 'disabled' : ''}>⬅ 上一条</button>
@@ -79,6 +85,11 @@ export function renderShadowing(view) {
 }
 
 function bindEvents(view, items) {
+  const btnScenes = $('#btn-scenes', view);
+  if (btnScenes) btnScenes.onclick = () => {
+    import('./scenes.js').then(mod => mod.renderScenes(view));
+  };
+
   view.querySelectorAll('[data-level]').forEach(el => {
     el.onclick = () => { currentLevel = parseInt(el.dataset.level); currentIndex = 0; recordingBlob = null; isRecording = false; renderShadowing(view); };
   });
@@ -123,18 +134,53 @@ function bindEvents(view, items) {
     }
   };
 
-  // Playback
+  // Playback + Scoring
   if (recordingBlob) {
     const area = $('#playback-area', view);
     if (area) {
+      const canScore = isRecognitionSupported();
       area.innerHTML = `
         <div class="card flex items-center gap-12">
           <span style="font-size:18px">🎧</span>
-          <span style="flex:1;font-size:14px">已录音，点击回听对比</span>
+          <span style="flex:1;font-size:14px">已录音</span>
           <button class="btn btn-success btn-sm" id="btn-playback">▶ 回听</button>
+          ${canScore ? '<button class="btn btn-primary btn-sm" id="btn-score">🎯 评分</button>' : ''}
         </div>
       `;
       $('#btn-playback', view).onclick = () => playAudio(recordingBlob);
+      const btnScore = $('#btn-score', view);
+      if (btnScore) {
+        btnScore.onclick = async () => {
+          const item = items[currentIndex];
+          showToast('🎤 请朗读上方句子...');
+          try {
+            const transcript = await startRecognition('en-US');
+            if (!transcript || !transcript.trim()) {
+              showToast('❌ 未检测到语音，请重试');
+              return;
+            }
+            const result = scoreSimilarity(item.text, transcript);
+            const scoringArea = $('#scoring-area', view);
+            if (scoringArea) scoringArea.innerHTML = renderScoreDisplay(result);
+
+            let bonus = 0;
+            if (result.score >= 95) bonus = 30;
+            else if (result.score >= 80) bonus = 20;
+            else if (result.score >= 60) bonus = 10;
+            if (bonus > 0) {
+              addXP(bonus);
+              showToast(`🎉 发音得分 ${result.score}% · +${bonus} XP`);
+            } else {
+              showToast(`发音得分 ${result.score}% · 继续加油`);
+            }
+          } catch (err) {
+            console.error('Recognition error:', err);
+            if (err === 'not-allowed') showToast('❌ 请允许麦克风权限');
+            else if (err === 'no-speech') showToast('❌ 未检测到语音');
+            else showToast('❌ 评分失败，请重试');
+          }
+        };
+      }
     }
   }
 

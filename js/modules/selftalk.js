@@ -21,7 +21,7 @@ export function renderSelftalk(view) {
     <p class="page-subtitle">用英语自言自语，建立思维回路</p>
 
     <div class="segment-bar" id="st-level-bar">
-      ${[1,2,3].map(l => `<div class="segment-item ${l===currentLevel?'active':''}" data-level="${l}">L${l}</div>`).join('')}
+      ${[1,2,3,4,5].map(l => `<div class="segment-item ${l===currentLevel?'active':''}" data-level="${l}">L${l}</div>`).join('')}
     </div>
 
     <div class="card" style="background:linear-gradient(135deg,#1e293b,#1a2330)">

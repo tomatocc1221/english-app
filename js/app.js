@@ -1,6 +1,7 @@
 // js/app.js - App entry point, router
 import { render as renderNav } from './components/navbar.js';
 import { checkStreak } from './store.js';
+import { seedVocabulary } from './data/vocab-seed.js';
 
 // Import module renderers (some may not exist yet - load dynamically)
 const pages = {};
@@ -37,6 +38,7 @@ function navigate(tabId) {
 document.addEventListener('DOMContentLoaded', () => {
   view = document.getElementById('view');
   checkStreak();
+  seedVocabulary().catch(() => {});
   renderNav(navigate);
   navigate('today');
 });

@@ -1,16 +1,17 @@
 // sw.js - Service Worker for offline PWA support
-const CACHE = 'english-app-v1';
+const CACHE = 'english-app-v2';
 const URLS = [
   '/',
   'index.html',
   'manifest.json',
   'css/main.css',
-  'js/app.js', 'js/utils.js', 'js/db.js', 'js/store.js', 'js/speech.js',
-  'js/components/navbar.js', 'js/components/xp-bar.js',
+  'js/app.js', 'js/utils.js', 'js/db.js', 'js/store.js', 'js/speech.js', 'js/score.js',
+  'js/components/navbar.js', 'js/components/xp-bar.js', 'js/components/score-display.js',
   'js/modules/today.js', 'js/modules/shadowing.js', 'js/modules/movie.js',
   'js/modules/selftalk.js', 'js/modules/scenes.js', 'js/modules/vocab.js',
   'js/modules/profile.js', 'js/modules/achievements.js',
   'js/data/content.js', 'js/data/scenes.js', 'js/data/prompts.js', 'js/data/achievements.js',
+  'js/data/vocab-seed.js',
 ];
 
 self.addEventListener('install', e => {

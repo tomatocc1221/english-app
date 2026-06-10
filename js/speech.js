@@ -35,7 +35,11 @@ export function speak(text, rate = 1) {
   });
 }
 
-// STT - Speech to Text (not used in Phase 1 core but available)
+// STT - Speech to Text
+export function isRecognitionSupported() {
+  return !!(window.SpeechRecognition || window.webkitSpeechRecognition);
+}
+
 export function startRecognition(lang = 'en-US') {
   return new Promise((resolve, reject) => {
     const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;

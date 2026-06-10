@@ -55,4 +55,32 @@ export const sceneCards = [
     { en: "When can I start?", zh: "我什么时候可以开始？", keywords: [] },
     { en: "I look forward to hearing from you.", zh: "期待您的回复。", keywords: ['look forward to'] },
   ]},
+  { id: 'sc9', scene: 'daily', title: '看病', phrases: [
+    { en: "I'd like to make an appointment.", zh: "我想预约。", keywords: ['appointment'] },
+    { en: "I've had a headache for three days.", zh: "我头疼三天了。", keywords: ['headache'] },
+    { en: "Do I need a prescription?", zh: "我需要处方吗？", keywords: ['prescription'] },
+    { en: "Is it covered by insurance?", zh: "医保能报销吗？", keywords: ['covered', 'insurance'] },
+    { en: "How often should I take this medicine?", zh: "这药多久吃一次？", keywords: ['medicine'] },
+  ]},
+  { id: 'sc10', scene: 'daily', title: '租房看房', phrases: [
+    { en: "How much is the rent per month?", zh: "月租多少？", keywords: ['rent'] },
+    { en: "Are utilities included?", zh: "水电费包含吗？", keywords: ['utilities'] },
+    { en: "Is the apartment furnished?", zh: "公寓带家具吗？", keywords: ['furnished'] },
+    { en: "How long is the lease?", zh: "租期多久？", keywords: ['lease'] },
+    { en: "When can I move in?", zh: "我什么时候能搬进来？", keywords: ['move in'] },
+  ]},
+  { id: 'sc11', scene: 'travel', title: '机场', phrases: [
+    { en: "Which terminal is my flight?", zh: "我的航班在哪个航站楼？", keywords: ['terminal'] },
+    { en: "I'd like to check this bag.", zh: "我要托运这个包。", keywords: ['check'] },
+    { en: "Is the flight on time?", zh: "航班准点吗？", keywords: ['on time'] },
+    { en: "Where is the boarding gate?", zh: "登机口在哪里？", keywords: ['boarding gate'] },
+    { en: "Can I see your boarding pass?", zh: "我能看一下登机牌吗？", keywords: ['boarding pass'] },
+  ]},
+  { id: 'sc12', scene: 'work', title: '投诉客服', phrases: [
+    { en: "I'd like to speak to the manager.", zh: "我要跟经理谈。", keywords: ['manager'] },
+    { en: "This isn't what I ordered.", zh: "这不是我点的。", keywords: ['ordered'] },
+    { en: "I'd like a refund, please.", zh: "我想退款。", keywords: ['refund'] },
+    { en: "Can you help me with this issue?", zh: "能帮我解决这个问题吗？", keywords: ['issue'] },
+    { en: "I've been on hold for 20 minutes.", zh: "我等了20分钟了。", keywords: ['on hold'] },
+  ]},
 ];
